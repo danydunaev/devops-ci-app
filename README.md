@@ -7,7 +7,7 @@ Docker, and GitHub Container Registry (GHCR).
 
 ```bash
 python -m pip install -r requirements-dev.txt
-pytest -q
+python -m pytest -q
 pylint --fail-under=9.0 app tests
 ```
 
