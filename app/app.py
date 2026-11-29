@@ -15,4 +15,4 @@ def index():
 @app.get("/health")
 def health():
     """Return the application health status."""
-    return jsonify(status="unhealthy")
+    return jsonify(status="ok")
