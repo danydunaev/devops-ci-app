@@ -8,7 +8,10 @@ def test_root_returns_welcome_message():
     response = app.test_client().get("/")
 
     assert response.status_code == 200
-    assert response.json == {"message": "Hello from devops-ci-app"}
+    assert response.json == {
+        "message": "Hello from devops-ci-app",
+        "version": "1.0.0",
+    }
 
 
 def test_health_returns_ok():

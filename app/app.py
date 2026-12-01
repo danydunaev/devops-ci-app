@@ -5,11 +5,13 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
+APP_VERSION = "1.0.0"
+
 
 @app.get("/")
 def index():
     """Return a short welcome message."""
-    return jsonify(message="Hello from devops-ci-app")
+    return jsonify(message="Hello from devops-ci-app", version=APP_VERSION)
 
 
 @app.get("/health")
