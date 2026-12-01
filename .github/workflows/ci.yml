@@ -73,3 +73,28 @@ jobs:
           docker tag "devops-ci-app:${GITHUB_SHA}" "${IMAGE_NAME}:latest"
           docker push "${IMAGE_NAME}:${GITHUB_SHA}"
           docker push "${IMAGE_NAME}:latest"
+
+  deploy:
+    name: deploy
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, devops-vm]
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-devops-vm
+      cancel-in-progress: false
+    env:
+      VM_HOST: 10.37.129.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy with Ansible
+        working-directory: ansible
+        run: |
+          ansible-playbook -i inventory/prod.ini site.yml -e "app_tag=${GITHUB_SHA}"
+      - name: Check through Nginx
+        run: |
+          curl -fsS "http://${VM_HOST}/health" || exit 1
