@@ -10,7 +10,7 @@ def test_root_returns_welcome_message():
     assert response.status_code == 200
     assert response.json == {
         "message": "Hello from devops-ci-app",
-        "version": "1.0.0",
+        "version": "1.1.0-dunaev",
     }
 
 
