@@ -5,7 +5,7 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-APP_VERSION = "1.1.0-dunaev"
+APP_VERSION = "1.0.0"
 
 
 @app.get("/")
